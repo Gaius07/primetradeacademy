@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTrade Academy | Analyse • Discipline • Performance</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#FCE29F',
+                            DEFAULT: '#E5B842',
+                            dark: '#99741B',
+                        },
+                        dark: {
+                            900: '#030303',
+                            800: '#0a0a0a',
+                            700: '#141414',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Texte en dégradé doré */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FCE29F 0%, #E5B842 50%, #99741B 100%);
+            -webkit-background-clip: text;
+            background-clip: text; /* Ajouté pour la compatibilité standard */
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback supplémentaire */
+        }
+
+        /* Effet de lueur dorée */
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(229, 184, 66, 0.25);
+        }
+        
+        .gold-glow-strong {
+            filter: drop-shadow(0 0 15px rgba(229, 184, 66, 0.4));
+        }
+
+        /* Ligne lumineuse personnalisée */
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #E5B842, #FCE29F, #E5B842, transparent);
+            box-shadow: 0 0 15px #E5B842;
+        }
+
+        /* Animation flottante pour le logo */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Effet verre dépoli sombre */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 184, 66, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(229, 184, 66, 0.7);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(229, 184, 66, 0.3);
+        }
+
+        /* Masquer la scrollbar horizontale */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #99741B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E5B842;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-black">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 border-b border-gold/15 bg-dark-900/85 backdrop-blur-md" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo + Nom -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="/assets/img/logoprime.jpeg" alt="PrimeTrade Academy Logo" class="h-12 w-12 object-contain gold-glow-strong transition-transform group-hover:scale-105">
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-lg tracking-wider text-gold-gradient leading-none">PRIMETRADE</span>
+                        <span class="text-[10px] tracking-[0.3em] text-gray-300 font-semibold mt-1">ACADEMY</span>
+                    </div>
+                </a>
+
+                <!-- Liens Desktop -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#accueil" class="text-gray-300 hover:text-gold transition-colors">Accueil</a>
+                    <a href="#apropos" class="text-gray-300 hover:text-gold transition-colors">L'Académie</a>
+                    <a href="#piliers" class="text-gray-300 hover:text-gold transition-colors">Nos Piliers</a>
+                    <a href="#signaux" class="text-gray-300 hover:text-gold transition-colors">Signaux Gratuits</a>
+                    <a href="https://t.me/+3dNXYBRO_PkyZjdk " class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-black font-bold hover:brightness-110 transition-all shadow-[0_0_20px_rgba(229,184,66,0.4)]">
+                        Rejoindre
+                    </a>
+                </div>
+
+                <!-- Bouton Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gold hover:text-gold-light focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800/95 backdrop-blur-xl border-b border-gold/30 px-4 pt-2 pb-6 space-y-3">
+            <a href="#accueil" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Accueil</a>
+            <a href="#apropos" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">L'Académie</a>
+            <a href="#piliers" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Nos Piliers</a>
+            <a href="#signaux" class="block px-3 py-2 text-gray-300 hover:text-gold hover:bg-white/5 rounded-md">Signaux Gratuits</a>
+            <a href="https://chat.whatsapp.com/DKFq2MEaVtlBnosNLzFTRq?s=cl&p=a&iam=2" class="block text-center mt-4 px-4 py-3 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-black font-bold">
+                Rejoindre la communauté
+            </a>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="accueil" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden flex flex-col items-center justify-center min-h-screen">
+        
+        <!-- Effets de fond lumineux -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-gold-dark/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <!-- Votre Logo en grand au centre -->
+            <div class="mb-8 flex justify-center animate-float">
+                <div class="relative">
+                    <img src="/assets/img/logoprime.jpeg" alt="PrimeTrade Academy" class="w-56 sm:w-64 md:w-72 h-auto object-contain rounded-2xl gold-glow-strong border border-gold/20">
+                </div>
+            </div>
+
+            <!-- Ligne lumineuse -->
+            <div class="w-64 md:w-96 h-[2px] mx-auto gold-divider mb-8"></div>
+
+            <!-- Titre Principal -->
+            <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider mb-4">
+                <span class="text-gold-gradient">PRIMETRADE</span><br>
+                <span class="text-white text-2xl sm:text-4xl md:text-5xl tracking-[0.25em] font-bold">ACADEMY</span>
+            </h1>
+
+            <!-- Sous-titre / Accroche -->
+            <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed mt-6 mb-4">
+                Accédez gratuitement à des <span class="text-gold font-medium">signaux de trading</span> et découvrez les opportunités des marchés financiers aux côtés d'une communauté de traders ambitieux.
+            </p>
+            <p class="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto mb-10">
+                Que vous soyez débutant ou expérimenté, profitez d'analyses et d'idées de trading pour affiner vos stratégies et progresser sur les marchés.
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="https://t.me/+pnprEAYGue9lZmQ0" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-black font-bold text-base tracking-wide hover:scale-105 transition-transform shadow-[0_0_30px_rgba(229,184,66,0.5)] flex items-center justify-center gap-2">
+                    <i class="fab fa-telegram-plane text-lg"></i>
+                    Rejoindre directement le canal vip
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61597817063159" class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition-colors font-semibold text-base flex items-center justify-center gap-2">
+                    Découvrir notre approche
+                    <i class="fas fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+
+            <!-- Les 3 piliers (Slogan) -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 px-6 py-3 rounded-2xl glass-card">
+                <span class="text-sm md:text-base font-bold tracking-[0.2em] text-gold flex items-center gap-2">
+                    <i class="fas fa-chart-line text-xs"></i> ANALYSE
+                </span>
+                <span class="text-gold/40">•</span>
+                <span class="text-sm md:text-base font-bold tracking-[0.2em] text-gold flex items-center gap-2">
+                    <i class="fas fa-shield-alt text-xs"></i> DISCIPLINE
+                </span>
+                <span class="text-gold/40">•</span>
+                <span class="text-sm md:text-base font-bold tracking-[0.2em] text-gold flex items-center gap-2">
+                    <i class="fas fa-trophy text-xs"></i> PERFORMANCE
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION À PROPOS / VISION ================= -->
+    <section id="apropos" class="py-24 bg-dark-800 relative border-t border-b border-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Texte de présentation -->
+                <div>
+                    <div class="inline-block px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-gold text-xs font-bold tracking-widest uppercase mb-4">
+                        Bienvenue chez PrimeTrade Academy
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-6 leading-tight">
+                        Évoluons ensemble sur les <span class="text-gold-gradient">marchés financiers</span>.
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        <strong class="text-white">PrimeTrade Academy</strong> est bien plus qu'un simple canal de signaux. C'est une académie et une communauté dédiée à l'excellence du trading, où l'entraide et la rigueur permettent à chacun de franchir un cap.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Notre objectif est de démocratiser l'accès aux marchés financiers en fournissant des analyses claires, des signaux pertinents et une méthodologie solide. Que vous fassiez vos premiers pas ou que vous cherchiez à perfectionner votre edge, vous trouverez ici un environnement structuré pour progresser.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-gold">100%</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Accès Gratuit aux Signaux</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-heading font-bold text-gold">24/5</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Suivi des Marchés</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visuel / Photo Trading Live -->
+                <div class="relative group">
+                    <!-- Effet de lueur dorée derrière l'image -->
+                    <div class="absolute -inset-1 bg-gradient-to-r from-gold via-gold-light to-gold-dark rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                    
+                    <!-- Conteneur de l'image -->
+                    <div class="relative rounded-2xl overflow-hidden border border-gold/40 bg-dark-900 aspect-video lg:aspect-square shadow-2xl">
+                        
+                        <img src="/assets/img/livetrade1.jpeg" 
+                             alt="Analyse Trading en direct - PrimeTrade Academy" 
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+                    
+    
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <!-- Badge LIVE en haut à gauche -->
+                        <div class="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-gold/40">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <span class="font-mono text-xs text-gold font-bold tracking-wider">LIVE ANALYSIS</span>
+                        </div>
+
+                        <!-- Icône Trading en haut à droite -->
+                        <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-gold/40 flex items-center justify-center text-gold">
+                            <i class="fas fa-chart-line text-sm"></i>
+                        </div>
+
+                        <!-- Légende en bas de l'image -->
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <div class="flex items-center justify-between text-xs text-gray-300 font-mono">
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-check-circle text-gold"></i> Analyse technique & fondamental
+                                </span>
+                                <span class="flex items-center gap-2">
+                                    <i class="fas fa-users text-gold"></i> Communauté active
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION LES 3 PILIERS ================= -->
+    <section id="piliers" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold mb-4">
+                    Nos <span class="text-gold-gradient">3 Piliers Fondamentaux</span>
+                </h2>
+                <div class="w-24 h-[2px] mx-auto gold-divider mb-6"></div>
+                <p class="text-gray-400">
+                    La réussite sur les marchés ne repose jamais sur la chance. Chez PrimeTrade Academy, nous construisons votre progression sur trois axes indissociables.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pilier 1 : Analyse -->
+                <div class="glass-card rounded-2xl p-8 text-center relative overflow-hidden group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl group-hover:bg-gold group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-3 group-hover:text-gold transition-colors">ANALYSE</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Des idées de trading et des analyses techniques et fondamentales claires pour comprendre le marché et anticiper les mouvements majeurs.
+                    </p>
+                </div>
+
+                <!-- Pilier 2 : Discipline -->
+                <div class="glass-card rounded-2xl p-8 text-center relative overflow-hidden group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl group-hover:bg-gold group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-3 group-hover:text-gold transition-colors">DISCIPLINE</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Apprenez à gérer votre risque et vos émotions. Une méthode rigoureuse pour exécuter vos stratégies sans impulsivité.
+                    </p>
+                </div>
+
+                <!-- Pilier 3 : Performance -->
+                <div class="glass-card rounded-2xl p-8 text-center relative overflow-hidden group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl group-hover:bg-gold group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-3 group-hover:text-gold transition-colors">PERFORMANCE</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Optimisez votre ratio risque/rendement et affinez vos stratégies grâce au partage d'expériences au sein de la communauté.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION SIGNAUX GRATUITS ================= -->
+    <section id="signaux" class="py-24 bg-dark-800 border-t border-b border-gold/10 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-gold text-xs font-bold tracking-widest uppercase mb-4">
+                Accès Offert
+            </div>
+            <h2 class="font-heading text-3xl sm:text-5xl font-bold mb-6">
+                Recevez nos <span class="text-gold-gradient">Signaux de Trading</span>
+            </h2>
+            <p class="text-gray-300 max-w-2xl mx-auto mb-10">
+                Rejoignez notre communauté de traders ambitieux et recevez nos analyses directement sur votre téléphone. Pas de frais cachés, pas de promesses irréalistes : juste des idées claires et un cadre pour progresser.
+            </p>
+
+            <!-- Liste d'avantages -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-black/40 border border-white/10">
+                    <i class="fas fa-check-circle text-gold text-lg"></i>
+                    <span class="text-sm text-gray-200">Signaux Forex, Crypto & Indices</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-black/40 border border-white/10">
+                    <i class="fas fa-check-circle text-gold text-lg"></i>
+                    <span class="text-sm text-gray-200">Contexte et justification des setups</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-black/40 border border-white/10">
+                    <i class="fas fa-check-circle text-gold text-lg"></i>
+                    <span class="text-sm text-gray-200">Communauté d'entraide 24/7</span>
+                </div>
+            </div>
+
+            <a href="https://t.me/+3dNXYBRO_PkyZjdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-black font-extrabold text-lg hover:scale-105 transition-transform shadow-[0_0_35px_rgba(229,184,66,0.5)]">
+                <i class="fab fa-telegram text-2xl"></i>
+                Rejoindre le groupe gratuit
+            </a>
+            <p class="text-xs text-gray-500 mt-4">En rejoignant, vous acceptez notre charte de discipline et de respect.</p>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER / CTA FINAL ================= -->
+    <footer id="rejoindre" class="pt-20 pb-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center mb-16 border border-gold/30 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <img src="/assets/img/logoprime.jpeg" alt="PrimeTrade Academy" class="w-24 h-24 mx-auto mb-6 object-contain gold-glow-strong">
+                
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-4">
+                    Prêt à passer au niveau supérieur ?
+                </h2>
+                <p class="text-gray-300 max-w-xl mx-auto mb-8">
+                    Rejoignez-nous et évoluons ensemble. Analysez avec méthode, tradez avec discipline et visez la performance.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://t.me/+3dNXYBRO_PkyZjdk" target="_blank" class="px-8 py-4 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-black font-bold hover:brightness-110 transition-all shadow-[0_0_25px_rgba(229,184,66,0.4)]">
+                        <i class="fab fa-telegram-plane mr-2"></i> Nous rejoindre sur Telegram
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61597817063159" class="px-8 py-4 rounded-full border border-gold/40 text-gold hover:bg-gold/10 transition-colors font-semibold">
+                        <i class="fas fa-envelope mr-2"></i> Nous contacter
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bas de page -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <div class="flex items-center gap-3">
+                    <img src="/assets/img/logoprime.jpeg" alt="Logo" class="h-8 w-8 object-contain">
+                    <span class="font-heading text-gray-300 font-bold tracking-wider">PRIMETRADE ACADEMY</span>
+                    <span>© 2025 - Tous droits réservés.</span>
+                </div>
+                <div class="flex items-center gap-6 font-semibold tracking-widest text-gold/80">
+                    <span>ANALYSE</span>
+                    <span>•</span>
+                    <span>DISCIPLINE</span>
+                    <span>•</span>
+                    <span>PERFORMANCE</span>
+                </div>
+            </div>
+            
+            <!-- Avertissement légal -->
+            <p class="text-[11px] text-gray-600 text-center mt-6 max-w-3xl mx-auto">
+                Avertissement sur les risques : Le trading sur les marchés financiers comporte un niveau de risque élevé et peut ne pas convenir à tous les investisseurs. Les analyses et signaux partagés par PrimeTrade Academy ont une vocation éducative et informative et ne constituent pas un conseil en investissement.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT JS ================= -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fermer le menu mobile au clic sur un lien
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Effet de la barre de navigation au défilement
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-2xl', 'border-gold/30');
+                navbar.classList.remove('border-gold/15');
+            } else {
+                navbar.classList.remove('shadow-2xl', 'border-gold/30');
+                navbar.classList.add('border-gold/15');
+            }
+        });
+
+        // Animation d'apparition au scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section .glass-card, section h2, section p').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
